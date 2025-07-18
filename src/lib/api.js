@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "http://localhost:8080/blancaley/api", // Backend Spring Boot
+  baseURL: process.env.NEXT_PUBLIC_API_URL,
 });
 
 export default api;
