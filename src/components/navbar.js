@@ -22,7 +22,7 @@ export default function Navbar() {
       <Topbar />
       <div className="flex justify-center">
         <nav className="max-w-[1180px] w-full flex justify-between items-center px-6 py-4">
-          <a href="http://localhost:3000">
+          <a href="https://blancaley-frontend.vercel.app/">
             <Image
               src="/blancaley-pinturas.png"
               width={150}
@@ -34,16 +34,16 @@ export default function Navbar() {
           {/* Menú principal */}
           <ul className="hidden md:flex justify-center space-x-6 text-lg">
             <li>
-              <a href="http://localhost:3000">Inicio</a>
+              <a href="https://blancaley-frontend.vercel.app/">Inicio</a>
             </li>
             <li>
-              <a href="http://localhost:3000/#products">Productos</a>
+              <a href="https://blancaley-frontend.vercel.app/#products">Productos</a>
             </li>
             <li>
-              <a href="http://localhost:3000/#empresa">Empresa</a>
+              <a href="https://blancaley-frontend.vercel.app/#empresa">Empresa</a>
             </li>
             <li>
-              <a href="http://localhost:3000/#contacto">Contacto</a>
+              <a href="https://blancaley-frontend.vercel.app/#contacto">Contacto</a>
             </li>
           </ul>
 
