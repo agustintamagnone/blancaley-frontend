@@ -3,6 +3,7 @@
 import { useCart } from "@/components/context/cart-context";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import api from "@/lib/api";
 import { useEffect, useState } from "react";
 import {CreditCard, Landmark, DollarSign} from "lucide-react";
 
@@ -44,17 +45,13 @@ export default function CheckoutPage() {
   
     try {
       // Paso 1: Enviar orden al backend
-      const orderRes = await fetch("https://blancaley-frontend.vercel.app/blancaley/api/orders", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(order),
-      });
+      const orderRes = await api.post("/orders", order);
   
       if (!orderRes.ok) {
         throw new Error("Error al crear la orden");
       }
   
-      const createdOrder = await orderRes.json();
+      const createdOrder = orderRes.data;
   
       // Paso 2: Crear preferencia de pago
       const paymentPayload = {
@@ -68,17 +65,13 @@ export default function CheckoutPage() {
 
       console.log(paymentPayload)
   
-      const paymentRes = await fetch("https://blancaley-frontend.vercel.app/blancaley/api/payments/mercadopago", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(paymentPayload),
-      });
+      const paymentRes = await api.post("/payments/mercadopago", paymentPayload);
   
       if (!paymentRes.ok) {
         throw new Error("Error al generar la preferencia de pago");
       }
   
-      const paymentData = await paymentRes.json();
+      const paymentData = paymentRes.data;
   
       // Guardar orden local y limpiar carrito
       localStorage.setItem(

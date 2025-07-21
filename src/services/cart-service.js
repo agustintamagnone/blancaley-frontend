@@ -1,6 +1,8 @@
+import api from "@/lib/api";
+
 export async function fetchCart(cartToken) {
   try {
-    const res = await fetch(`https://blancaley-frontend.vercel.app/blancaley/api/cart/${cartToken}`);
+    const res = await fetch(`${api}/cart/${cartToken}`);
     if (!res.ok) throw new Error("Error al obtener el carrito");
 
     const data = await res.json();
@@ -17,7 +19,7 @@ export async function fetchCart(cartToken) {
     console.log("addItemToCart payload:", { cartToken, productId, quantity });
 
     try {
-      const res = await fetch(`https://blancaley-frontend.vercel.app/blancaley/api/cart/add`, {
+      const res = await fetch(`${api}/cart/add`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ cartToken, productId, quantity }),
@@ -31,7 +33,7 @@ export async function fetchCart(cartToken) {
   
   export async function updateCartItem(cartToken, productId, quantity) {
     try {
-      const res = await fetch(`https://blancaley-frontend.vercel.app/blancaley/api/cart/update`, {
+      const res = await fetch(`${api}/cart/update`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ cartToken, productId, quantity }),
@@ -45,7 +47,7 @@ export async function fetchCart(cartToken) {
   
   export async function removeItemFromCart(cartToken, productId) {
     try {
-      const res = await fetch(`https://blancaley-frontend.vercel.app/blancaley/api/cart/remove`, {
+      const res = await fetch(`${api}/cart/remove`, {
         method: "DELETE",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ cartToken, productId }),
@@ -59,7 +61,7 @@ export async function fetchCart(cartToken) {
   
   export async function clearCartBackend(cartToken) {
     try {
-      const res = await fetch(`https://blancaley-frontend.vercel.app/blancaley/api/cart/clear/${cartToken}`, {
+      const res = await fetch(`${api}/cart/clear/${cartToken}`, {
         method: "DELETE",
       });
       if (!res.ok) throw new Error("Error al vaciar el carrito");
