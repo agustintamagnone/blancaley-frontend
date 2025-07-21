@@ -1,12 +1,14 @@
 import api from "@/lib/api";
 
+// Obtener productos del carrito
 export async function fetchCart(cartToken) {
   try {
-    const res = await fetch(`${api}/cart/${cartToken}`);
-    if (!res.ok) throw new Error("Error al obtener el carrito");
+    const res = await api.get(`/cart/${cartToken}`);
+    const data = res.data;
 
-    const data = await res.json();
     console.log("Respuesta del backend:", data);
+
+    // Aseguramos que sea un array
     return Array.isArray(data) ? data : data.items || [];
   } catch (error) {
     console.error("fetchCart error:", error);
@@ -14,60 +16,57 @@ export async function fetchCart(cartToken) {
   }
 }
 
-  
-  export async function addItemToCart(cartToken, productId, quantity = 1) {
+// Agregar producto al carrito
+export async function addItemToCart(cartToken, productId, quantity = 1) {
+  try {
     console.log("addItemToCart payload:", { cartToken, productId, quantity });
 
-    try {
-      const res = await fetch(`${api}/cart/add`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ cartToken, productId, quantity }),
-      });
-      if (!res.ok) throw new Error("Error al agregar producto al carrito");
-      return await res.json();
-    } catch (error) {
-      console.error("addItemToCart error:", error);
-    }
+    const res = await api.post("/cart/add", {
+      cartToken,
+      productId,
+      quantity,
+    });
+
+    return res.data;
+  } catch (error) {
+    console.error("addItemToCart error:", error);
   }
-  
-  export async function updateCartItem(cartToken, productId, quantity) {
-    try {
-      const res = await fetch(`${api}/cart/update`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ cartToken, productId, quantity }),
-      });
-      if (!res.ok) throw new Error("Error al actualizar producto del carrito");
-      return await res.json();
-    } catch (error) {
-      console.error("updateCartItem error:", error);
-    }
+}
+
+// Actualizar cantidad de un producto en el carrito
+export async function updateCartItem(cartToken, productId, quantity) {
+  try {
+    const res = await api.put("/cart/update", {
+      cartToken,
+      productId,
+      quantity,
+    });
+
+    return res.data;
+  } catch (error) {
+    console.error("updateCartItem error:", error);
   }
-  
-  export async function removeItemFromCart(cartToken, productId) {
-    try {
-      const res = await fetch(`${api}/cart/remove`, {
-        method: "DELETE",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ cartToken, productId }),
-      });
-      if (!res.ok) throw new Error("Error al eliminar producto del carrito");
-      return await res.json();
-    } catch (error) {
-      console.error("removeItemFromCart error:", error);
-    }
+}
+
+// Eliminar un producto del carrito
+export async function removeItemFromCart(cartToken, productId) {
+  try {
+    const res = await api.delete("/cart/remove", {
+      data: { cartToken, productId },
+    });
+
+    return res.data;
+  } catch (error) {
+    console.error("removeItemFromCart error:", error);
   }
-  
-  export async function clearCartBackend(cartToken) {
-    try {
-      const res = await fetch(`${api}/cart/clear/${cartToken}`, {
-        method: "DELETE",
-      });
-      if (!res.ok) throw new Error("Error al vaciar el carrito");
-      return await res.json();
-    } catch (error) {
-      console.error("clearCartBackend error:", error);
-    }
+}
+
+// Vaciar todo el carrito
+export async function clearCartBackend(cartToken) {
+  try {
+    const res = await api.delete(`/cart/clear/${cartToken}`);
+    return res.data;
+  } catch (error) {
+    console.error("clearCartBackend error:", error);
   }
-  
+}

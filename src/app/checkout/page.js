@@ -5,7 +5,6 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import api from "@/lib/api";
 import { useEffect, useState } from "react";
-import {CreditCard, Landmark, DollarSign} from "lucide-react";
 
 export default function CheckoutPage() {
   const { cartItems, total, clearCart } = useCart();
