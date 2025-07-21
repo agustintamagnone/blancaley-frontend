@@ -31,7 +31,6 @@ export function CartProvider({ children }) {
       if (token) {
         fetchCart(token)
           .then((items) => {
-            console.log("Carrito persistente cargado:", items);
             setCartItems(items);
           })
           .catch(console.error);
