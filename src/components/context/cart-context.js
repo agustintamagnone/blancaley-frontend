@@ -15,24 +15,32 @@ export function CartProvider({ children }) {
   const [cartItems, setCartItems] = useState([]);
   const [cartToken, setCartToken] = useState(null);
 
+  // Cargar token y carrito una sola vez al montar
   useEffect(() => {
     if (typeof window !== "undefined") {
       let token = localStorage.getItem("cartToken");
+
       if (!token) {
         token = crypto.randomUUID();
         localStorage.setItem("cartToken", token);
       }
+
       setCartToken(token);
-      fetchCart(token)
-      .then((items) => {
-        console.log("Carrito persistente cargado:", items);
-        setCartItems(items);
-      })
-      .catch(console.error);    }
-  }, []);  
+
+      // Solo llamar a fetchCart si el token existe
+      if (token) {
+        fetchCart(token)
+          .then((items) => {
+            console.log("Carrito persistente cargado:", items);
+            setCartItems(items);
+          })
+          .catch(console.error);
+      }
+    }
+  }, []);
 
   const total = cartItems.reduce(
-    (total, item) => total + item.productPrice * item.quantity,
+    (acc, item) => acc + item.productPrice * item.quantity,
     0
   );
 
@@ -42,11 +50,13 @@ export function CartProvider({ children }) {
   };
 
   const addToCart = async (product) => {
-    const existing = cartItems.find(item => item.productId === product.productId);
+    if (!cartToken) return;
+
+    const existing = cartItems.find((item) => item.productId === product.productId);
     const newQuantity = existing ? existing.quantity + 1 : 1;
 
     const updatedCart = existing
-      ? cartItems.map(item =>
+      ? cartItems.map((item) =>
           item.productId === product.productId
             ? { ...item, quantity: newQuantity }
             : item
@@ -59,7 +69,7 @@ export function CartProvider({ children }) {
 
   const removeFromCart = async (productId) => {
     setCartItems((prev) => prev.filter((item) => item.productId !== productId));
-    await removeItemFromCart(cartToken, productId);
+    if (cartToken) await removeItemFromCart(cartToken, productId);
   };
 
   const updateQuantity = async (productId, quantity) => {
@@ -68,12 +78,20 @@ export function CartProvider({ children }) {
         item.productId === productId ? { ...item, quantity } : item
       )
     );
-    await updateCartItem(cartToken, productId, quantity);
+    if (cartToken) await updateCartItem(cartToken, productId, quantity);
   };
 
   return (
     <CartContext.Provider
-      value={{ cartItems, addToCart, removeFromCart, updateQuantity, clearCart, total }}
+      value={{
+        cartItems,
+        cartToken,
+        addToCart,
+        removeFromCart,
+        updateQuantity,
+        clearCart,
+        total,
+      }}
     >
       {children}
     </CartContext.Provider>

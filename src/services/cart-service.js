@@ -6,8 +6,6 @@ export async function fetchCart(cartToken) {
     const res = await api.get(`/cart/${cartToken}`);
     const data = res.data;
 
-    console.log("Respuesta del backend:", data);
-
     // Aseguramos que sea un array
     return Array.isArray(data) ? data : data.items || [];
   } catch (error) {
@@ -19,8 +17,6 @@ export async function fetchCart(cartToken) {
 // Agregar producto al carrito
 export async function addItemToCart(cartToken, productId, quantity = 1) {
   try {
-    console.log("addItemToCart payload:", { cartToken, productId, quantity });
-
     const res = await api.post("/cart/add", {
       cartToken,
       productId,
