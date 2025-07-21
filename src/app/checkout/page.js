@@ -46,10 +46,6 @@ export default function CheckoutPage() {
       // Paso 1: Enviar orden al backend
       const orderRes = await api.post("/orders", order);
   
-      if (!orderRes.ok) {
-        throw new Error("Error al crear la orden");
-      }
-  
       const createdOrder = orderRes.data;
   
       // Paso 2: Crear preferencia de pago
@@ -65,10 +61,6 @@ export default function CheckoutPage() {
       console.log(paymentPayload)
   
       const paymentRes = await api.post("/payments/mercadopago", paymentPayload);
-  
-      if (!paymentRes.ok) {
-        throw new Error("Error al generar la preferencia de pago");
-      }
   
       const paymentData = paymentRes.data;
   
