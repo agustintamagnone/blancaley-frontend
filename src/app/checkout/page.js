@@ -44,7 +44,7 @@ export default function CheckoutPage() {
   
     try {
       // Paso 1: Enviar orden al backend
-      const orderRes = await fetch("http://localhost:8080/blancaley/api/orders", {
+      const orderRes = await fetch("https://blancaley-frontend.vercel.app/blancaley/api/orders", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(order),
@@ -68,7 +68,7 @@ export default function CheckoutPage() {
 
       console.log(paymentPayload)
   
-      const paymentRes = await fetch("http://localhost:8080/blancaley/api/payments/mercadopago", {
+      const paymentRes = await fetch("https://blancaley-frontend.vercel.app/blancaley/api/payments/mercadopago", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(paymentPayload),
