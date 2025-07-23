@@ -48,7 +48,7 @@ export default function PaymentFailurePage() {
           </ul>
           <div className="flex justify-between mt-4 font-bold text-lg">
             <span>Total:</span>
-            <span>${Number(totalPrice || 0).toFixed(2)}</span>
+            <span>${Number(total || 0).toFixed(2)}</span>
           </div>
         </div>
 
