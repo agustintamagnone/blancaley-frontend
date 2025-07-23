@@ -12,12 +12,12 @@ export default function OrderConfirmation() {
   const { clearCart } = useCart();
 
   useEffect(() => {
-    const savedOrder = localStorage.getItem("lastConfirmedOrder");
+    const savedOrder = localStorage.getItem("lastAttemptedOrder");
     if (savedOrder) {
       const parsed = JSON.parse(savedOrder);
       setConfirmedItems(parsed.items || []);
       setConfirmedTotal(parsed.totalPrice || 0);
-      localStorage.removeItem("lastConfirmedOrder"); // limpia el almacenamiento
+      localStorage.removeItem("lastAttemptedOrder"); // limpia el almacenamiento
     }
   
     clearCart(); // limpia visualmente el carrito

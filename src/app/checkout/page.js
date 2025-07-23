@@ -66,7 +66,7 @@ export default function CheckoutPage() {
   
       // Guardar orden local y limpiar carrito
       localStorage.setItem(
-        "lastConfirmedOrder",
+        "lastAttemptedOrder",
         JSON.stringify({
           items: cartItems,
           totalPrice: total,

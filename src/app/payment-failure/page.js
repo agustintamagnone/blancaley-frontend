@@ -5,12 +5,17 @@ import { useEffect, useState } from "react";
 import { useCart } from "@/components/context/cart-context";
 
 export default function PaymentFailurePage() {
-  const { cartItems, totalPrice } = useCart();
   const [cartData, setCartData] = useState([]);
+  const [total, setTotal] = useState(0);
 
   useEffect(() => {
-    setCartData(cartItems);
-  }, [cartItems]);
+    const backup = localStorage.getItem("lastAttemptedOrder");
+    if (backup) {
+      const parsed = JSON.parse(backup);
+      setCartData(parsed.items || []);
+      setTotal(parsed.totalPrice || 0);
+    }
+  }, []);
 
   return (
     <section className="min-h-screen pt-50 pb-20 flex flex-col items-center justify-center bg-white px-4 py-">
