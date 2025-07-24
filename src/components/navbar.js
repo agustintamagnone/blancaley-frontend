@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { Menu, X, ShoppingCart } from "lucide-react";
 import Topbar from "./topbar";
@@ -12,10 +12,27 @@ export default function Navbar() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const { cartItems } = useCart();
   const [isClient, setIsClient] = useState(false);
+  const menuRef = useRef();
 
   useEffect(() => {
     setIsClient(true);
   }, []);
+
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (menuRef.current && !menuRef.current.contains(e.target)) {
+        setMenuOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  useEffect(() => {
+    if (drawerOpen) setMenuOpen(false);
+    if (menuOpen) setDrawerOpen(false);
+  }, [drawerOpen, menuOpen]);
 
   return (
     <header className="fixed top-0 left-0 right-0 z-40 bg-white shadow-md">
@@ -72,7 +89,10 @@ export default function Navbar() {
 
       {/* Menú desplegable - Mobile */}
       {menuOpen && (
-        <div className="md:hidden bg-white shadow-md px-6 pb-6 space-y-3">
+        <div
+          ref={menuRef}
+          className="md:hidden bg-white/90 backdrop-blur-sm shadow-md px-6 pb-6 space-y-3 text-center"
+        >
           <a href="/" className="block text-gray-800 hover:text-orange-500">Inicio</a>
           <a href="/#products" className="block text-gray-800 hover:text-orange-500">Productos</a>
           <a href="/#empresa" className="block text-gray-800 hover:text-orange-500">Empresa</a>

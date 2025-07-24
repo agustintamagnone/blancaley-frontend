@@ -28,12 +28,12 @@ export default function Hero() {
         PARA UN ACABADO IMPECABLE
       </h2>
       <div className="mt-6 flex flex-col md:flex-row gap-4 justify-center md:justify-start">
-        <Link href="#">
+        <Link href="https://wa.me/5493547504126">
           <Button variant={"default"} size={"lg"} className="w-full md:w-auto">
             Contactanos
           </Button>
         </Link>
-        <Link href="#">
+        <Link href="https://blancaley-frontend.vercel.app/#contacto">
           <Button variant={"primary"} size={"lg"} className="w-full md:w-auto">
             Pedi tu Presupuesto
           </Button>

@@ -9,7 +9,7 @@ export default function Topbar() {
             <div className="flex justify-start items-center">
                 <div className="flex gap-4">
                     <Link
-                        href="#"
+                        href="https://www.instagram.com/blancaleypinturas/"
                         className="text-white hover:text-gray-200 transition ease-in-out duration-500"
                         prefetch={false}>
                         <AiFillInstagram className="h-6 w-6"/>
