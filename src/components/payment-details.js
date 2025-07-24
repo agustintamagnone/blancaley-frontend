@@ -12,7 +12,6 @@ export default function PaymentDetails() {
     <div className="mt-6 text-sm text-gray-600">
       <p><strong>ID de Pago (Mercado Pago):</strong> {paymentId}</p>
       <p><strong>Estado del Pago:</strong> {paymentStatus}</p>
-      <p><strong>ID de Merchant Order: ():</strong> {merchantOrderId}</p>
     </div>
   );
 }
