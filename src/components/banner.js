@@ -17,7 +17,8 @@ export default function Banner () {
                         </div>
                         <div className="flex flex-col">
                             <h4 className="text-xl font-bold text-orange-600">TODOS LOS MEDIOS DE PAGO</h4>
-                            <p className="text-lg">Tarjetas de débito y crédito</p>
+                            <p className="text-lg">Tarjetas de débito y crédito<br></br>Efectivo en Pago Fácil y Rapipago</p>
+                            
                         </div>
                     </div>
                     {/* ITEM 2*/}
@@ -27,7 +28,7 @@ export default function Banner () {
                         </div>
                         <div className="flex flex-col">
                             <h4 className="text-xl font-bold text-orange-600">ENVIOS GRATIS</h4>
-                            <p className="text-lg">en compras superiores a $400,000</p>
+                            <p className="text-lg">En todas nuestras compras contamos con servicio de ENVIO GRATIS</p>
                         </div>
                     </div>
                     {/* ITEM 3*/}
@@ -37,7 +38,7 @@ export default function Banner () {
                         </div>
                         <div className="flex flex-col">
                             <h4 className="text-xl font-bold text-orange-600">ASESORAMIENTO</h4>
-                            <p className="text-lg">Para satisfacer tus necesidades</p>
+                            <p className="text-lg">Te asesoramos con nuestros representantes para satisfacer tus necesidades</p>
                         </div>
                     </div>
                 </div>

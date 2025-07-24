@@ -91,7 +91,7 @@ export default function Navbar() {
       {menuOpen && (
         <div
           ref={menuRef}
-          className="md:hidden bg-white/90 backdrop-blur-sm shadow-md px-6 pb-6 space-y-3 text-center"
+          className="md:hidden bg-white/70 backdrop-blur-sm shadow-md px-6 pb-6 space-y-3 text-center"
         >
           <a href="/" className="block text-gray-800 hover:text-orange-500">Inicio</a>
           <a href="/#products" className="block text-gray-800 hover:text-orange-500">Productos</a>

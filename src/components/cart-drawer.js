@@ -139,7 +139,8 @@ export default function CartDrawer({ open, onClose }) {
     {/* Footer fijo */}
     {cartItems.length > 0 && (
       <div className="p-4 border-t">
-        <p className="font-bold text-lg mb-2">
+        <p className="text-md font-bold mb-2">Costo de Envío: GRATIS</p>
+        <p className="text-lg font-bold mb-2">
           Total del pedido: ${total.toFixed(2)}
         </p>
         <button

@@ -108,7 +108,6 @@ export default function CheckoutPage() {
                 Precio unitario: $
                 {item.productPrice ? item.productPrice.toFixed(2) : "0.00"}
               </p>
-              <p className="text-sm text-gray-600">Costo de Envío:</p>
               <p className="font-medium">
                 Total: $
                 {(item.productPrice && item.quantity
@@ -121,6 +120,7 @@ export default function CheckoutPage() {
         ))}
       </div>
 
+      <p className="text-md font-bold mb-4">Costo de Envío: GRATIS</p>
       <h2 className="text-xl font-bold mb-10">
         Total del Pedido: ${total ? total.toFixed(2) : "0.00"}
       </h2>
