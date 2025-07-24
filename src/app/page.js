@@ -5,7 +5,6 @@ import BannerCTA from "@/components/banner-cta";
 import Hero from "@/components/hero";
 import QuienesSomos from "@/components/quienes-somos";
 import ProductList from "@/components/product-list";
-import Image from "next/image";
 
 export default function Home() {
   return (

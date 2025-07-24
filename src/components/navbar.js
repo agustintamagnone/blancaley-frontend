@@ -31,7 +31,7 @@ export default function Navbar() {
             />
           </a>
 
-          {/* Menú principal */}
+          {/* Menú principal - Desktop */}
           <ul className="hidden md:flex justify-center space-x-6 text-lg">
             <li>
               <a href="https://blancaley-frontend.vercel.app/">Inicio</a>
@@ -47,9 +47,17 @@ export default function Navbar() {
             </li>
           </ul>
 
+          {/* Botón Hamburguesa - Mobile */}
+          <button
+            className="md:hidden text-gray-800"
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            {menuOpen ? <X size={28} /> : <Menu size={28} />}
+          </button>
+
           {/* Ícono carrito */}
           <div
-            className="relative cursor-pointer"
+            className="relative cursor-pointer ml-4"
             onClick={() => setDrawerOpen(true)}
           >
             <ShoppingCart size={28} />
@@ -61,6 +69,16 @@ export default function Navbar() {
           </div>
         </nav>
       </div>
+
+      {/* Menú desplegable - Mobile */}
+      {menuOpen && (
+        <div className="md:hidden bg-white shadow-md px-6 pb-6 space-y-3">
+          <a href="/" className="block text-gray-800 hover:text-orange-500">Inicio</a>
+          <a href="/#products" className="block text-gray-800 hover:text-orange-500">Productos</a>
+          <a href="/#empresa" className="block text-gray-800 hover:text-orange-500">Empresa</a>
+          <a href="/#contacto" className="block text-gray-800 hover:text-orange-500">Contacto</a>
+        </div>
+      )}
 
       {/* Drawer del carrito */}
       <CartDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
