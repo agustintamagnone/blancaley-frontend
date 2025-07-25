@@ -60,7 +60,7 @@ export default function PaymentFailurePage() {
             Volver al Checkout
           </Link>
           <a
-            href="https://wa.me/5493512345678?text=Hola%20Blancaley,%20tuve%20un%20problema%20con%20mi%20pago"
+            href="https://wa.me/5493547504126?text=Hola%20Blancaley,%20tuve%20un%20problema%20con%20mi%20pago"
             target="_blank"
             rel="noopener noreferrer"
             className="bg-green-600 text-white px-6 py-2 rounded-xl hover:bg-green-700 transition"
