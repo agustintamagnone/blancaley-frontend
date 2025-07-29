@@ -23,10 +23,10 @@ export default function Footer() {
             <MapPin size={18} /> Ruta 36 KM 744, Córdoba, Argentina
           </p>
           <div className="flex justify-center gap-4 text-2xl pt-2">
-            <a href="https://www.instagram.com/blancaley/" target="_blank" rel="noopener noreferrer">
+            <a href="https://www.instagram.com/blancaleypinturas/" target="_blank" rel="noopener noreferrer">
               <FaInstagram />
             </a>
-            <a href="https://www.facebook.com/blancaley/" target="_blank" rel="noopener noreferrer">
+            <a href="#" target="_blank" rel="noopener noreferrer">
               <FaFacebook />
             </a>
           </div>
@@ -53,6 +53,19 @@ export default function Footer() {
             <li><Link href="/#contacto">Contacto</Link></li>
           </ul>
         </div>
+      </div>
+
+      {/* Créditos */}
+      <div className="mt-10 text-center text-sm text-gray-400">
+        © {new Date().getFullYear()} Diseñado y desarrollado por{" "}
+        <a
+          href="https://agustintamagnone.netlify.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-orange-400 hover:underline"
+        >
+          Agustin Tamagnone
+        </a>. Todos los derechos reservados.
       </div>
 
       {/* Botón flotante de WhatsApp */}

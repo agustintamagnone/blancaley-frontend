@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { AiFillInstagram, AiFillLinkedin, AiFillTwitterSquare } from "react-icons/ai";
+import { AiFillInstagram, AiFillTwitterSquare } from "react-icons/ai";
 
 export default function Topbar() {
     return (
