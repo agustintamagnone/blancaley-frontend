@@ -1,6 +1,8 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
+import { SpeedInsights } from "@vercel/speed-insights/next"; 
+
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import { CartProvider } from "@/components/context/cart-context";
@@ -32,6 +34,7 @@ export default function RootLayout({ children }) {
           {children}
           <Footer />
         </CartProvider>
+        <SpeedInsights />
       </body>
     </html>
   );

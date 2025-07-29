@@ -12,6 +12,7 @@
     "@heroui/button": "^2.2.19",
     "@mercadopago/sdk-js": "^0.0.3",
     "@radix-ui/themes": "^3.2.1",
+    "@vercel/speed-insights": "^1.2.0",
     "axios": "^1.9.0",
     "class-variance-authority": "^0.7.1",
     "lucide-react": "^0.510.0",
