@@ -5,14 +5,10 @@ import api from "@/lib/api";
 import Image from "next/image";
 import { Button } from "./ui/button";
 import { useCart } from "./context/cart-context";
-import { motion } from "framer-motion";
-import * as ReactIntersectionObserver from 'react-intersection-observer';
 
 export default function ProductList() {
   const [products, setProducts] = useState([]);
   const { addToCart } = useCart();
-  const useInView = ReactIntersectionObserver.useInView;
-
 
   useEffect(() => {
     api.get("/products")
@@ -44,61 +40,43 @@ export default function ProductList() {
         Nuestros Productos
       </h2>
 
-      {Object.entries(groupedProducts).map(([category, productos], index) => {
-      const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.1 });
-
-        return (
-          <motion.div
-            key={category}
-            ref={ref}
-            initial={{ opacity: 0, y: 30 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: index * 0.2 }}
-            className="mb-16"
-          >
-            <h3 className="text-3xl font-bold mb-6 text-center text-orange-500">
-              {formatCategory(category)}
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 items-stretch text-center md:text-left">
-              {productos.map((product, i) => (
-                <motion.div
-                  key={product.productId}
-                  className="flex flex-col justify-between h-full border p-4 rounded shadow-sm bg-white"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={inView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ duration: 0.4, delay: i * 0.1 }}
-                  whileHover={{ scale: 1.03 }}
-                >
-                  <div className="flex justify-center items-center h-56 mb-4">
-                    <Image
-                      src={`/${product.imageUrl}`}
-                      alt={product.productName}
-                      width={140}
-                      height={140}
-                      className="object-contain"
-                    />
-                  </div>
-                  <h4 className="text-lg font-semibold text-center md:text-left mb-1">
-                    {product.productName}
-                  </h4>
-                  <p className="text-xs text-gray-400 mb-2 text-center md:text-left">
-                    {product.productType}
-                  </p>
-                  <p className="text-sm text-gray-600 mb-2 text-center md:text-left">
-                    {product.productDescription}
-                  </p>
-                  <p className="font-bold text-orange-600 mb-4 text-center md:text-left">
-                    ${product.productPrice.toFixed(2)}
-                  </p>
-                  <Button onClick={() => addToCart(product)} variant="default" size="lg">
-                    Agregar a Carrito
-                  </Button>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
-        );
-      })}
+      {Object.entries(groupedProducts).map(([category, productos]) => (
+        <div key={category} className="mb-16">
+          <h3 className="text-3xl font-bold mb-6 text-center text-orange-500">
+            {formatCategory(category)}
+          </h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 items-stretch text-center md:text-left">
+            {productos.map((product) => (
+              <div key={product.productId} className="flex flex-col justify-between h-full border p-4 rounded shadow-sm bg-white">
+                <div className="flex justify-center items-center h-56 mb-4">
+                  <Image
+                    src={`/${product.imageUrl}`}
+                    alt={product.productName}
+                    width={140}
+                    height={140}
+                    className="object-contain"
+                  />
+                </div>
+                <h4 className="text-lg font-semibold text-center md:text-left mb-1">
+                  {product.productName}
+                </h4>
+                <p className="text-xs text-gray-400 mb-2 text-center md:text-left">
+                  {product.productType}
+                </p>
+                <p className="text-sm text-gray-600 mb-2 text-center md:text-left">
+                  {product.productDescription}
+                </p>
+                <p className="font-bold text-orange-600 mb-4 text-center md:text-left">
+                  ${product.productPrice.toFixed(2)}
+                </p>
+                <Button onClick={() => addToCart(product)} variant="default" size="lg">
+                  Agregar a Carrito
+                </Button>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
     </section>
   );
 }
