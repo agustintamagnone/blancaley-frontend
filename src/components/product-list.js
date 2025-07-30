@@ -5,6 +5,7 @@ import api from "@/lib/api";
 import Image from "next/image";
 import { Button } from "./ui/button";
 import { useCart } from "./context/cart-context";
+import { motion } from "framer-motion";
 
 export default function ProductList() {
   const [products, setProducts] = useState([]);
@@ -46,8 +47,16 @@ export default function ProductList() {
             {formatCategory(category)}
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 items-stretch text-center md:text-left">
-            {productos.map((product) => (
-              <div key={product.productId} className="flex flex-col justify-between h-full border p-4 rounded shadow-sm bg-white">
+            {productos.map((product, index) => (
+              <motion.div
+                key={product.productId}
+                className="flex flex-col justify-between h-full border p-4 rounded shadow-sm bg-white"
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: index * 0.1 }}
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+              >
                 <div className="flex justify-center items-center h-56 mb-4">
                   <Image
                     src={`/${product.imageUrl}`}
@@ -72,7 +81,7 @@ export default function ProductList() {
                 <Button onClick={() => addToCart(product)} variant="default" size="lg">
                   Agregar a Carrito
                 </Button>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
