@@ -137,13 +137,14 @@ export default function HeroSlider() {
               </motion.div>
             </>
           ) : (
-            <Image
-              src={image}
-              alt={alt}
-              width={300}
-              height={300}
-              className="drop-shadow-xl"
-            />
+            <div className="relative w-[200px] h-[300px] md:w-[300px] md:h-[300px]">
+                <Image
+                    src={image}
+                    alt={alt}
+                    fill
+                    className="object-contain drop-shadow-xl"
+                />
+            </div>
           )}
         </motion.div>
       </div>
