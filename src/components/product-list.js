@@ -6,11 +6,13 @@ import Image from "next/image";
 import { Button } from "./ui/button";
 import { useCart } from "./context/cart-context";
 import { motion } from "framer-motion";
-import { useInView } from "react-intersection-observer";
+import * as ReactIntersectionObserver from 'react-intersection-observer';
 
 export default function ProductList() {
   const [products, setProducts] = useState([]);
   const { addToCart } = useCart();
+  const useInView = ReactIntersectionObserver.useInView;
+
 
   useEffect(() => {
     api.get("/products")
@@ -43,7 +45,7 @@ export default function ProductList() {
       </h2>
 
       {Object.entries(groupedProducts).map(([category, productos], index) => {
-        const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.1 });
+      const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.1 });
 
         return (
           <motion.div
