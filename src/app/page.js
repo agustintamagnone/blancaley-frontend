@@ -5,6 +5,7 @@ import BannerCTA from "@/components/banner-cta";
 import Hero from "@/components/hero";
 import QuienesSomos from "@/components/quienes-somos";
 import ProductList from "@/components/product-list";
+import HeroSlider from "@/components/hero-slider";
 
 export default function Home() {
   return (
@@ -12,7 +13,7 @@ export default function Home() {
       <div className="">
         {/* ------------ Hero Section ------------ */}
         <div className="pt-30 md:pt-10">
-          <Hero />
+          <HeroSlider />
         </div>
         <div className="pt-10">
           <ProductList />

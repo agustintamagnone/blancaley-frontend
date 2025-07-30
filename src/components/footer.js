@@ -73,7 +73,7 @@ export default function Footer() {
         href="https://wa.me/5493547504126"
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed bottom-6 right-6 bg-green-500 rounded-full shadow-lg p-3 hover:bg-green-600 transition"
+        className="fixed bottom-6 right-6 z-10 bg-green-500 rounded-full shadow-lg p-3 hover:bg-green-600 transition"
       >
         <Image src="/whatsapp-icon.png" alt="WhatsApp" width={28} height={28} />
       </a>
