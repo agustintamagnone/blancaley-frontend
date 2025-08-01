@@ -38,7 +38,7 @@ export default function HeroSlider() {
   return (
     <section
       id="hero"
-      className="relative w-full overflow-hidden py-10 px-4 md:h-[95vh] min-h-[580px] md:min-h-auto"
+      className="relative w-full overflow-hidden py-10 px-4 md:h-[95vh] min-h-[750px] md:min-h-auto"
     >
       {/* Overlay para contraste */}
       <div className="absolute inset-0 bg-gradient-to-r from-white via-[#f5f5f5] to-white opacity-70 z-0" />
