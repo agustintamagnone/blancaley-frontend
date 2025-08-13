@@ -53,7 +53,7 @@ export default function ProductList() {
                     src={`/${product.imageUrl}`}
                     alt={product.productName}
                     width={140}
-                    height={140}
+                    height={200}
                     className="object-contain"
                   />
                 </div>
