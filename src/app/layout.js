@@ -33,7 +33,7 @@ export const metadata = {
   title: "Blancaley Pinturas",
   description: "Pintureria Blancaley",
   icons: {
-    icon: "./favicon.ico",
+    icon: "/favicon.ico",
   },
 };
 
