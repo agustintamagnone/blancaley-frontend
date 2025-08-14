@@ -33,8 +33,10 @@ export const metadata = {
   title: "Blancaley Pinturas",
   description: "Pintureria Blancaley",
   icons: {
-    icon: "/favicon.ico",
-  },
+    icon: [
+      { url: "/favicon.ico" }
+    ]
+  }
 };
 
 export default function RootLayout({ children }) {
