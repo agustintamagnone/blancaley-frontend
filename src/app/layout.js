@@ -31,12 +31,7 @@ const dmSans = DM_Sans({
 
 export const metadata = {
   title: "Blancaley Pinturas",
-  description: "Pintureria Blancaley",
-  icons: {
-    icon: [
-      { url: "/favicon.ico" }
-    ]
-  }
+  description: "Pintureria Blancaley"
 };
 
 export default function RootLayout({ children }) {
