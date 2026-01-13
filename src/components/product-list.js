@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import api from "@/lib/api";
 import Image from "next/image";
 import { Button } from "./ui/button";
@@ -19,9 +19,6 @@ export default function ProductList() {
   const [products, setProducts] = useState([]);
   const [activeCategory, setActiveCategory] = useState("ALL");
   const { addToCart } = useCart();
-
-  // 👇 Anchor para scrollear al listado
-  const listTopRef = useRef(null);
 
   useEffect(() => {
     api
@@ -56,18 +53,6 @@ export default function ProductList() {
     return [[activeCategory, groupedProducts[activeCategory] || []]];
   }, [activeCategory, orderedCategories, groupedProducts]);
 
-  const handleCategoryChange = (cat) => {
-    setActiveCategory(cat);
-
-    // Espera mínima para que React aplique el render y luego scrollea
-    requestAnimationFrame(() => {
-      listTopRef.current?.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-    });
-  };
-
   return (
     <section id="products" className="max-w-7xl mx-auto px-4 py-14">
       {/* ===== MAIN TITLE ===== */}
@@ -80,10 +65,10 @@ export default function ProductList() {
       </div>
 
       {/* ===== CATEGORY FILTER ===== */}
-      <div className="flex flex-wrap justify-center gap-3 mb-10">
+      <div className="flex flex-wrap justify-center gap-3 mb-12">
         <button
           type="button"
-          onClick={() => handleCategoryChange("ALL")}
+          onClick={() => setActiveCategory("ALL")}
           className={`px-5 py-2 rounded-full border text-sm font-semibold transition
             ${
               activeCategory === "ALL"
@@ -98,7 +83,7 @@ export default function ProductList() {
           <button
             key={cat}
             type="button"
-            onClick={() => handleCategoryChange(cat)}
+            onClick={() => setActiveCategory(cat)}
             className={`px-5 py-2 rounded-full border text-sm font-semibold transition
               ${
                 activeCategory === cat
@@ -111,13 +96,10 @@ export default function ProductList() {
         ))}
       </div>
 
-      {/* 👇 ANCHOR DE SCROLL */}
-      <div ref={listTopRef} />
-
       {/* ===== PRODUCTS ===== */}
       {visibleGroups.map(([category, productos]) => (
         <div key={category} className="mb-20">
-          {/* CATEGORY TITLE ALWAYS VISIBLE */}
+          {/* CATEGORY TITLE */}
           <div className="flex items-center justify-center gap-4 mb-10">
             <span className="h-px w-16 bg-orange-200" />
             <span className="px-6 py-2 rounded-full bg-orange-500 text-white text-3xl font-extrabold shadow-sm">
@@ -146,7 +128,9 @@ export default function ProductList() {
                   {product.productName}
                 </h4>
 
-                <p className="text-xs text-gray-400 mb-2">{product.productType}</p>
+                <p className="text-xs text-gray-400 mb-2">
+                  {product.productType}
+                </p>
 
                 <p className="text-sm text-gray-600 mb-3 line-clamp-5">
                   {product.productDescription}
@@ -156,7 +140,11 @@ export default function ProductList() {
                   ${Number(product.productPrice || 0).toFixed(2)}
                 </p>
 
-                <Button onClick={() => addToCart(product)} size="lg" className="w-full">
+                <Button
+                  onClick={() => addToCart(product)}
+                  size="lg"
+                  className="w-full"
+                >
                   Agregar a Carrito
                 </Button>
               </div>
