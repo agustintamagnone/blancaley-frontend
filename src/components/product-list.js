@@ -14,26 +14,9 @@ export default function ProductList() {
   useEffect(() => {
     api
       .get("/products")
-      .then((res) => {
-        setProducts(res.data || []);
-      })
-      .catch((err) => {
-        console.error("Error al obtener productos:", err);
-      });
+      .then((res) => setProducts(res.data || []))
+      .catch((err) => console.error("Error al obtener productos:", err));
   }, []);
-
-  const groupedProducts = useMemo(() => {
-    return products.reduce((acc, product) => {
-      const cat = product.productCategory || "Sin_Categoría";
-      if (!acc[cat]) acc[cat] = [];
-      acc[cat].push(product);
-      return acc;
-    }, {});
-  }, [products]);
-
-  const categories = useMemo(() => {
-    return Object.keys(groupedProducts);
-  }, [groupedProducts]);
 
   const formatCategory = (category) => {
     return (category || "")
@@ -42,15 +25,43 @@ export default function ProductList() {
       .replace(/\b\w/g, (c) => c.toUpperCase());
   };
 
+  const groupedProducts = useMemo(() => {
+    return (products || []).reduce((acc, product) => {
+      const cat = product.productCategory || "Sin_Categoría";
+      if (!acc[cat]) acc[cat] = [];
+      acc[cat].push(product);
+      return acc;
+    }, {});
+  }, [products]);
+
+  // Categorías ordenadas por nombre "lindo"
+  const categories = useMemo(() => {
+    return Object.keys(groupedProducts).sort((a, b) =>
+      formatCategory(a).localeCompare(formatCategory(b))
+    );
+  }, [groupedProducts]);
+
+  // Para render
   const visibleGroups = useMemo(() => {
     const entries = Object.entries(groupedProducts);
 
     if (activeCategory === "ALL") {
-      return entries;
+      // ✅ En "Todos": mostramos cada categoría con su título
+      return entries.sort(([a], [b]) =>
+        formatCategory(a).localeCompare(formatCategory(b))
+      );
     }
 
+    // ✅ En una categoría: solo ese grupo
     return entries.filter(([category]) => category === activeCategory);
   }, [groupedProducts, activeCategory]);
+
+  const chipBase =
+    "px-5 py-2 rounded-full border text-sm font-semibold transition";
+
+  const chipActive = "bg-orange-500 text-white border-orange-500";
+  const chipInactive =
+    "bg-white text-gray-800 border-orange-400 hover:bg-orange-50";
 
   return (
     <section id="products" className="max-w-7xl mx-auto px-4 py-10">
@@ -63,12 +74,9 @@ export default function ProductList() {
         <button
           type="button"
           onClick={() => setActiveCategory("ALL")}
-          className={`px-5 py-2 rounded-full border text-sm font-semibold transition
-            ${
-              activeCategory === "ALL"
-                ? "bg-orange-500 text-white border-orange-500"
-                : "bg-white text-orange-500 border-orange-500 hover:bg-orange-50"
-            }`}
+          className={`${chipBase} ${
+            activeCategory === "ALL" ? chipActive : chipInactive
+          }`}
         >
           Todos ({products.length})
         </button>
@@ -78,12 +86,9 @@ export default function ProductList() {
             key={cat}
             type="button"
             onClick={() => setActiveCategory(cat)}
-            className={`px-5 py-2 rounded-full border text-sm font-semibold transition
-              ${
-                activeCategory === cat
-                  ? "bg-orange-500 text-white border-orange-500"
-                  : "bg-white text-orange-500 border-orange-500 hover:bg-orange-50"
-              }`}
+            className={`${chipBase} ${
+              activeCategory === cat ? chipActive : chipInactive
+            }`}
           >
             {formatCategory(cat)} ({groupedProducts[cat]?.length || 0})
           </button>
@@ -93,11 +98,12 @@ export default function ProductList() {
       {/* Products */}
       {visibleGroups.map(([category, productos]) => (
         <div key={category} className="mb-16">
-          {activeCategory !== "ALL" && (
-            <h3 className="text-3xl font-bold mb-6 text-center text-orange-500">
-              {formatCategory(category)}
-            </h3>
-          )}
+          {/* ✅ Ahora en "ALL" también mostramos el título */}
+          <h3 className="text-3xl font-bold mb-6 text-center text-orange-500">
+            {activeCategory === "ALL"
+              ? formatCategory(category)
+              : formatCategory(activeCategory)}
+          </h3>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 items-stretch text-center md:text-left">
             {productos.map((product) => (
