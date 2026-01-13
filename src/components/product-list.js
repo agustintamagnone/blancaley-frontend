@@ -11,6 +11,12 @@ export default function ProductList() {
   const [activeCategory, setActiveCategory] = useState("ALL");
   const { addToCart } = useCart();
 
+  // ✅ Orden fijo de categorías (según tu pedido)
+  const CATEGORY_ORDER = useMemo(
+    () => ["LATEX", "COLOR", "SUPERFICIE", "IMPERMEABILIZANTE", "TEXTURIZADO", "LINEA_VIAL"],
+    []
+  );
+
   useEffect(() => {
     api
       .get("/products")
@@ -34,31 +40,46 @@ export default function ProductList() {
     }, {});
   }, [products]);
 
-  // Categorías ordenadas por nombre "lindo"
+  // ✅ Ordena categorías usando CATEGORY_ORDER primero; lo que no esté, va al final (alfabético)
   const categories = useMemo(() => {
-    return Object.keys(groupedProducts).sort((a, b) =>
-      formatCategory(a).localeCompare(formatCategory(b))
-    );
-  }, [groupedProducts]);
+    const keys = Object.keys(groupedProducts);
 
-  // Para render
+    const rank = (cat) => {
+      const idx = CATEGORY_ORDER.indexOf(cat);
+      return idx === -1 ? 999 : idx;
+    };
+
+    return keys.sort((a, b) => {
+      const ra = rank(a);
+      const rb = rank(b);
+      if (ra !== rb) return ra - rb;
+      return formatCategory(a).localeCompare(formatCategory(b));
+    });
+  }, [groupedProducts, CATEGORY_ORDER]);
+
+  // ✅ Productos visibles + orden de grupos (mismo orden que categorías)
   const visibleGroups = useMemo(() => {
     const entries = Object.entries(groupedProducts);
 
-    if (activeCategory === "ALL") {
-      // ✅ En "Todos": mostramos cada categoría con su título
-      return entries.sort(([a], [b]) =>
-        formatCategory(a).localeCompare(formatCategory(b))
-      );
-    }
+    const rank = (cat) => {
+      const idx = CATEGORY_ORDER.indexOf(cat);
+      return idx === -1 ? 999 : idx;
+    };
 
-    // ✅ En una categoría: solo ese grupo
-    return entries.filter(([category]) => category === activeCategory);
-  }, [groupedProducts, activeCategory]);
+    const sorted = entries.sort(([a], [b]) => {
+      const ra = rank(a);
+      const rb = rank(b);
+      if (ra !== rb) return ra - rb;
+      return formatCategory(a).localeCompare(formatCategory(b));
+    });
+
+    if (activeCategory === "ALL") return sorted;
+
+    return sorted.filter(([category]) => category === activeCategory);
+  }, [groupedProducts, activeCategory, CATEGORY_ORDER]);
 
   const chipBase =
     "px-5 py-2 rounded-full border text-sm font-semibold transition";
-
   const chipActive = "bg-orange-500 text-white border-orange-500";
   const chipInactive =
     "bg-white text-gray-800 border-orange-400 hover:bg-orange-50";
@@ -98,7 +119,6 @@ export default function ProductList() {
       {/* Products */}
       {visibleGroups.map(([category, productos]) => (
         <div key={category} className="mb-16">
-          {/* ✅ Ahora en "ALL" también mostramos el título */}
           <h3 className="text-3xl font-bold mb-6 text-center text-orange-500">
             {activeCategory === "ALL"
               ? formatCategory(category)
