@@ -14,7 +14,7 @@ export default function Home() {
         <div className="pt-30 md:pt-10">
           <HeroSlider />
         </div>
-        <div className="pt-10">
+        <div>
           <Banner />
         </div>
         <div>
