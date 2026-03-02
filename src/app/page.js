@@ -3,7 +3,7 @@
 import Banner from "@/components/banner";
 import BannerCTA from "@/components/banner-cta";
 import QuienesSomos from "@/components/quienes-somos";
-import ProductList from "@/components/product-list";
+//import ProductList from "@/components/product-list";
 import HeroSlider from "@/components/hero-slider";
 
 export default function Home() {
@@ -13,9 +13,6 @@ export default function Home() {
         {/* ------------ Hero Section ------------ */}
         <div className="pt-30 md:pt-10">
           <HeroSlider />
-        </div>
-        <div className="pt-10">
-          <ProductList />
         </div>
         <div className="pt-10">
           <Banner />
