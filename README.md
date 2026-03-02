@@ -1,36 +1,83 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+🛠️ Descripción del Proyecto (Español)
+Blancaley es una aplicación de e-commerce desarrollada como sistema de gestión de pedidos y usuarios, diseñada para una pinturería. El proyecto se basa en una arquitectura en capas, separando la lógica de usuarios y productos/pedidos en servicios independientes para facilitar la escalabilidad, el mantenimiento y el despliegue modular.
 
-## Getting Started
+🚀 Tecnologías Utilizadas
+Java 23
 
-First, run the development server:
+Spring Boot 3.4.5
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+PostgreSQL
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Spring Data JPA
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Swagger / Springdoc OpenAPI
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Maven
 
-## Learn More
+Lombok
 
-To learn more about Next.js, take a look at the following resources:
+Programación orientada a interfaces y buenas prácticas de diseño SOLID
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Arquitectura en capas
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+📦 Módulos del sistema
+usuario-service: gestión de usuarios, registro y autenticación.
 
-## Deploy on Vercel
+order-service: gestión de pedidos y cálculo de totales.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+product-service: gestion de productos y catalogo.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Cada capa tiene su propia API REST documentada con Swagger, y una base de datos aislada para mayor independencia.
+
+## 🛒 Funcionalidades
+
+- Agregar productos al carrito desde la lista
+- Ajustar cantidades desde el carrito lateral
+- Confirmar pedido y enviarlo al backend
+- Visualizar resumen de compra antes de finalizar
+- API documentada con Swagger
+
+Autor: Agustin Tamagnone
+
+
+🛠️ Project Description (English)
+Blancaley is an e-commerce web application built to manage orders and users for a paint store. The project follows a layer architecture, separating the logic of user management and order/product handling into independent services to ensure scalability, maintainability, and modular deployment.
+
+🚀 Technologies Used
+Java 23
+
+Spring Boot 3.4.5
+
+PostgreSQL
+
+Spring Data JPA
+
+Swagger / Springdoc OpenAPI
+
+Maven
+
+Lombok
+
+Interface-based programming and SOLID principles
+
+Layer architecture
+
+📦 System Modules
+usuario-service: handles user registration, authentication, and profile data.
+
+order-service: manages orders, and price calculations.
+
+product-service: manages products and catalog.
+
+Each layer exposes its own REST API, documented automatically with Swagger, and uses its own database schema to promote loose coupling.
+
+## 🛒 Features
+
+- Add products to the shopping cart from the product list
+- Modify quantities directly in the cart drawer
+- Submit an order and send it to the backend
+- View an order summary before confirming
+- Fully documented API with Swagger
+
+
+Author: Agustin Tamagnone
