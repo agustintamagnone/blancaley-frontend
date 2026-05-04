@@ -59,7 +59,7 @@ export default function Footer() {
       <div className="mt-10 text-center text-sm text-gray-400">
         © {new Date().getFullYear()} Diseñado y desarrollado por{" "}
         <a
-          href="https://agustintamagnone.netlify.app/"
+          href="https://agustintamagnone.com"
           target="_blank"
           rel="noopener noreferrer"
           className="text-orange-400 hover:underline"
