@@ -15,6 +15,12 @@ export default function Home() {
           <HeroSlider />
         </div>
         <div>
+          <Banner />
+        </div>
+        <div>
+          <ProductList />
+        </div>
+        <div>
           <QuienesSomos />
         </div>
         <div>
