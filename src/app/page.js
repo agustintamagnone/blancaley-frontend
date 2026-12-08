@@ -3,8 +3,8 @@
 import Banner from "@/components/banner";
 import BannerCTA from "@/components/banner-cta";
 import QuienesSomos from "@/components/quienes-somos";
+//import ProductList from "@/components/product-list";
 import HeroSlider from "@/components/hero-slider";
-import ProductList from "@/components/product-list";
 
 export default function Home() {
   return (
@@ -16,9 +16,6 @@ export default function Home() {
         </div>
         <div>
           <Banner />
-        </div>
-        <div>
-          <ProductList />
         </div>
         <div>
           <QuienesSomos />
