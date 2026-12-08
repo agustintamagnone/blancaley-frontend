@@ -33,7 +33,7 @@ export default function Hero() {
             Contactanos
           </Button>
         </Link>
-        <Link href="https://blancaley-frontend.vercel.app/#contacto">
+        <Link href="/#contacto">
           <Button variant={"primary"} size={"lg"} className="w-full md:w-auto">
             Pedi tu Presupuesto
           </Button>
