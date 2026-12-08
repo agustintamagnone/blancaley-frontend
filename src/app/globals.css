@@ -29,3 +29,10 @@ h1, h2, h3, h4 {
 p, span, li, a {
   font-family: var(--font-body), sans-serif;
 }
+/* Tailwind v4 no longer gives buttons a pointer cursor (v3 did): restore it for anything clickable */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}

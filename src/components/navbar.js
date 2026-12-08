@@ -39,7 +39,7 @@ export default function Navbar() {
       <Topbar />
       <div className="flex justify-center">
         <nav className="max-w-[1180px] w-full flex justify-between items-center px-6 py-4">
-          <a href="https://blancaleypinturas.com.ar/">
+          <a href="/">
             <Image
               src="/blancaley-pinturas.png"
               width={150}
@@ -51,16 +51,16 @@ export default function Navbar() {
           {/* Menú principal - Desktop */}
           <ul className="hidden md:flex justify-center space-x-6 text-lg">
             <li>
-              <a href="https://blancaleypinturas.com.ar/">Inicio</a>
+              <a href="/">Inicio</a>
             </li>
             <li>
-              <a href="https://blancaleypinturas.com.ar/#products">Productos</a>
+              <a href="/#products">Productos</a>
             </li>
             <li>
-              <a href="https://blancaleypinturas.com.ar/#empresa">Empresa</a>
+              <a href="/#empresa">Empresa</a>
             </li>
             <li>
-              <a href="https://blancaleypinturas.com.ar/#contacto">Contacto</a>
+              <a href="/#contacto">Contacto</a>
             </li>
           </ul>
 
@@ -73,8 +73,10 @@ export default function Navbar() {
           </button>
 
           {/* Ícono carrito */}
-          <div
-            className="relative cursor-pointer ml-4"
+          <button
+            type="button"
+            aria-label="Abrir carrito"
+            className="relative ml-4"
             onClick={() => setDrawerOpen(true)}
           >
             <ShoppingCart size={28} />
@@ -83,7 +85,7 @@ export default function Navbar() {
                 {cartItems.length}
               </span>
             )}
-          </div>
+          </button>
         </nav>
       </div>
 
