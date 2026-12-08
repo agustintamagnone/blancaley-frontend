@@ -6,6 +6,10 @@ import QuienesSomos from "@/components/quienes-somos";
 import HeroSlider from "@/components/hero-slider";
 import ProductList from "@/components/product-list";
 
+// The product list is hidden in production at the client's request.
+// Set NEXT_PUBLIC_SHOW_PRODUCTS=true (Vercel Preview / develop) to show it.
+const showProducts = process.env.NEXT_PUBLIC_SHOW_PRODUCTS === "true";
+
 export default function Home() {
   return (
     <div className="home-bg bg-cover bg-center min-h-screen">
@@ -17,9 +21,11 @@ export default function Home() {
         <div>
           <Banner />
         </div>
-        <div>
-          <ProductList />
-        </div>
+        {showProducts && (
+          <div>
+            <ProductList />
+          </div>
+        )}
         <div>
           <QuienesSomos />
         </div>
