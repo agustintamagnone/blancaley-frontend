@@ -73,8 +73,10 @@ export default function Navbar() {
           </button>
 
           {/* Ícono carrito */}
-          <div
-            className="relative cursor-pointer ml-4"
+          <button
+            type="button"
+            aria-label="Abrir carrito"
+            className="relative ml-4"
             onClick={() => setDrawerOpen(true)}
           >
             <ShoppingCart size={28} />
@@ -83,7 +85,7 @@ export default function Navbar() {
                 {cartItems.length}
               </span>
             )}
-          </div>
+          </button>
         </nav>
       </div>
 
